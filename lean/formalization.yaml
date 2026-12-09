@@ -18,7 +18,9 @@ project:
     if and only if T((t - 1)^{n-1}(t + n - 1)) has d real roots with at least d - 1 on one
     closed half-line (equivalently, a hook-shaped symmetric polynomial p in Gamma_{n,d} with
     p(1) != 0 is hyperbolic with respect to 1 iff the single univariate slice
-    t |-> p(e_1 + (t - 1/n) 1) has d real roots with at least d - 1 of the same sign), while a
+    t |-> p(e_1 + (t - 1/n) 1) has d real roots, counted with multiplicity, with at least
+    d - 1 all nonnegative or all nonpositive (lying in one closed half-line through zero)),
+    while a
     degree-losing map (gamma_0 = 0) preserves real-rootedness iff all finite roots of
     T((t - 1)^{n-1}(t + n - 1)) are real and lie on one closed half-line;
     (2) thm_1_3_smoothness_bezout (Theorem 1.3): for every d >= 2 and interior symbol
@@ -224,7 +226,8 @@ alignment:
       T : R[t]_{n,0} -> R[t]_{d,0} preserves real-rootedness iff T((t-1)^{n-1}(t+n-1)) has d real
       roots with at least d - 1 on one closed half-line (equivalently, a hook-shaped symmetric
       polynomial p in Gamma_{n,d} with p(1) != 0 is hyperbolic wrt 1 iff t |-> p(e_1 + (t-1/n)1)
-      has d real roots with at least d - 1 of the same sign), and a degree-losing diagonal map
+      has d real roots, counted with multiplicity, with at least d - 1 all nonnegative or all
+      nonpositive (lying in one closed half-line through zero)), and a degree-losing diagonal map
       (gamma_0 = 0) preserves real-rootedness iff all finite roots of T((t-1)^{n-1}(t+n-1)) are
       real and lie on one closed half-line
     lean: BLS082Registry.thm_1_1_main
