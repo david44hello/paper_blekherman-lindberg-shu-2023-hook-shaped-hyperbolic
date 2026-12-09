@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BLS082Registry.thm_1_1_main",
+    "BLS082Registry.thm_1_3_smoothness_bezout",
+    "BLS082Registry.thm_1_4_nonext",
+    "BLS082Registry.thm_1_5_conj22_disproof"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

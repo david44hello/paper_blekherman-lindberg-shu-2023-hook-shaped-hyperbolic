@@ -1,18 +1,31 @@
-# The Blekherman–Lindberg–Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true
+# The Blekherman–Lindberg–Shu (2023) Conjecture on Hook-Shaped Symmetric Hyperbolic Polynomials Is True — Lean 4 Formalization
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.00 (First version: December 7, 2026)  
-**MSC 2020:** 14P10, 26C10, 05E05
+Author: Dave Goel
+ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943)
 
-## Abstract
+Complete, 100% unconditional Lean `v4.35.0` formalization of *The Blekherman–Lindberg–Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true* (`v1.00`, Zenodo Concept DOI `10.5281/zenodo.24945581`, `v1.00` DOI `10.5281/zenodo.24945582`, Hexagon `2612.00707`).
 
-We prove the Blekherman–Lindberg–Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials and diagonal $0$-sum hyperbolicity preservers, previously established only for degrees $d \le 4$ via diagonal extension. Fix $d \ge 1$ and $n \ge d$, and let $\mathbf{e}_1 := (1,0,\dots,0) \in \mathbb{R}^n$. A hook-shaped symmetric polynomial $p$ in $n$ variables with $p(\vec{1}) \neq 0$ is hyperbolic with respect to $\vec{1}$ if and only if the single univariate coordinate slice $t \mapsto p(\mathbf{e}_1 + (t - \frac{1}{n})\vec{1})$ has $d$ real roots, at least $d - 1$ of the same sign. Equivalently, a full-degree diagonal linear map on the hyperplane of $0$-sum polynomials preserves real-rootedness if and only if its image of $(t-1)^{n-1}(t+n-1)$ has $d$ real roots, at least $d - 1$ of the same sign; we also classify degree-losing maps, where requiring $d - 1$ finite roots fails. The proof is completely computer-free and establishes that, for $n = d$, every interior hook-shaped hyperbolic hypersurface in $\mathbb{RP}^{d-1}$ is smooth away from the zero-sum hyperplane $\{e_1(y) = 0\}$, together with a slice-wise positive semidefinite Bézoutian decomposition of the mixed directional derivative $\Delta_{\vec{1},\vec{1}} p := (D_{\vec{1}} p)^2 - p D_{\vec{1}}^2 p$. Finally, we prove that in every degree $d \ge 5$ there exist diagonal $0$-sum hyperbolicity preservers admitting no linear hyperbolicity-preserving extension at all — diagonal or non-diagonal — and we disprove the backward implication of Blekherman, Lindberg, and Shu's companion sum-of-squares conjecture for all $d \ge 3$ and $n \ge 2$.
+## Headline Palomar Targets (`lean/RegistryChallenge.lean`)
 
-## Files
+Four standalone, pure-Mathlib research theorems proved in `lean/BLS082/` and `lean/RegistrySolution.lean` from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone with zero custom axioms and zero external bridges (`lean/RegistryChallenge.lean` holds the 4 statement-side Comparator `sorry` placeholders):
 
-- `bls_082_v1.00_c34993c1.pdf` — Compiled preprint (19 pages, 4 figures; MD5 `c34993c13bbbecaf5e855728fb1fe404`).
-- `bls_082_v1.00.tex` — Self-contained LaTeX source (`pdflatex` builds identically to the PDF; MD5 `24ce29b941666720613bf8fcab42ce25`).
+1. `BLS082Registry.thm_1_1_main` (**Theorem 1.1**): Complete resolution of Blekherman–Lindberg–Shu Conjecture 2.1 for all `n ≥ d ≥ 1` (both diagonal `0`-sum hyperbolicity preservers and hook-shaped symmetric hyperbolic polynomials for `γ_0 ≠ 0`) and exact degree-losing classification (`γ_0 = 0`).
+2. `BLS082Registry.thm_1_3_smoothness_bezout` (**Theorem 1.3**): Nonzero root simplicity, real projective smoothness of `{p_g(y) = 0} ⊂ ℝℙ^{d-1}` away from `{e_1(y) = 0}`, exact `0`-multiplicity, strict interlacing of `Q = D(P)` and `P'`, and exact slice-wise positive semidefinite Bézoutian decomposition of `Δ_{1,1} p_g`.
+3. `BLS082Registry.thm_1_4_nonext` (**Theorem 1.4**): Non-diagonal non-extendability for every degree `d ≥ 5`: `T_{g_d}` is a `0`-sum hyperbolicity preserver admitting no linear hyperbolicity-preserving extension (diagonal or non-diagonal) on `ℝ[t]_d`.
+4. `BLS082Registry.thm_1_5_conj22_disproof` (**Theorem 1.5**): Disproof of the backward implication of Conjecture 2.2 for every `d ≥ 3, n ≥ 2`: `p_{n,d}(x) = 2 (ẽ_1^n)^d - (ẽ_1^n)^{d-2} ẽ_2^n` is not hyperbolic with respect to `1`, yet `Δ_{1,1} p_{n,d}` is an explicit rational sum of squares.
 
-## Rights
+All supporting results of the paper — Theorem 1.2 (2-Block Krawtchouk–Descartes–Euler–Rolle Theorem), Lemmas 2.1–2.4, Lemma 3.1, and Propositions 3.2–3.3 (`12/12` numbered paper results) — are proved unconditionally in `lean/BLS082/`.
 
-All rights reserved.
+## Quick Start
+
+```bash
+cd lean
+bash scripts/check.sh          # full build, source scan, and CLAIM_MAP axiom audit
+lake env lean PrintAxioms.lean # #check and #print axioms for the 4 headline theorems
+```
+
+See [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/AUDIT_NOTES.md`](lean/AUDIT_NOTES.md).
+
+## License
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).

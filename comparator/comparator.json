@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BLS082",
+  "theorem_names": [
+    "BLS082.thm_1_1_main",
+    "BLS082.thm_1_2_twoblock",
+    "BLS082.thm_1_3_smoothness_bezout",
+    "BLS082.thm_1_4_nonext",
+    "BLS082.thm_1_5_conj22_disproof",
+    "BLS082.lem_2_1_rolle",
+    "BLS082.lem_2_2_subspace",
+    "BLS082.lem_2_3_Dg_interlace",
+    "BLS082.lem_2_4_szego_simple",
+    "BLS082.lem_3_1_hyp_sing",
+    "BLS082.prop_3_2_apolarity",
+    "BLS082.prop_3_3_rp1_rolle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
