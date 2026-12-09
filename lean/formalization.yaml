@@ -202,7 +202,19 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending final verification receipts after proving completes.
+    Independent cold verification on Lean 4.35.0 passed all gates with zero errors, zero warnings,
+    zero set_option or maxHeartbeats overrides, zero custom axioms, zero native_decide, and zero
+    sorry outside the two challenge scaffolds: cold scripts/check.sh (11m03s, 3044 jobs, 3.34 GB
+    peak RSS, AUDIT.md match); 16-declaration axiom probe (12 BLS082 + 4 BLS082Registry, strictly
+    propext, Classical.choice, Quot.sound); whole-library kernel_replay.sh 6/6 export checkers
+    (51520 records, 158/158 safe names, 0 unsafe/partial skipped, SHA-256
+    95bd9e998d85eb0a09456887e9e0b225367a497b77afd86fc7dab48d57ad9e24: leanchecker,
+    leanchecker-paranoid, lean4lean 51517, nanoda 53504, con-leche 51520, con-ron 51520) plus
+    standalone nanoda 0.4.32 (53504 declarations, 0 errors) = 7/7; and 7/7 sandboxed lake
+    comparator runs (RegistryChallenge vs RegistrySolution standard, external nanoda 0.4.32,
+    paranoid 51526/51529, and mutated-definition negative control exit 1 on gNonExt; plus full
+    12-declaration Challenge vs BLS082 standard, external nanoda 0.4.32, and paranoid
+    51499/51502).
 alignment:
   namespace: BLS082Registry
   statements:
