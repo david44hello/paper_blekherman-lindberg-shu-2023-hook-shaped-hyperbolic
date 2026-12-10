@@ -20,9 +20,9 @@ project:
     p(1) != 0 is hyperbolic with respect to 1 iff the single univariate slice
     t |-> p(e_1 + (t - 1/n) 1) has d real roots, counted with multiplicity, with at least
     d - 1 all nonnegative or all nonpositive (lying in one closed half-line through zero)),
-    while a
-    degree-losing map (gamma_0 = 0) preserves real-rootedness iff all finite roots of
-    T((t - 1)^{n-1}(t + n - 1)) are real and lie on one closed half-line;
+    while a degree-losing map (gamma_0 = 0) preserves real-rootedness iff
+    T((t - 1)^{n-1}(t + n - 1)) is either zero or a nonzero real-rooted polynomial whose roots lie
+    on one closed half-line through zero;
     (2) thm_1_3_smoothness_bezout (Theorem 1.3): for every d >= 2 and interior symbol
     g in int(H_{+,0,d}), the real projective hypersurface {p_g(y) = 0} subset RP^{d-1} is smooth
     away from {e_1(y) = 0}, every nonzero root of P = T_g(h_x) is simple for all x in H_0 \ {0},
@@ -228,8 +228,8 @@ alignment:
       polynomial p in Gamma_{n,d} with p(1) != 0 is hyperbolic wrt 1 iff t |-> p(e_1 + (t-1/n)1)
       has d real roots, counted with multiplicity, with at least d - 1 all nonnegative or all
       nonpositive (lying in one closed half-line through zero)), and a degree-losing diagonal map
-      (gamma_0 = 0) preserves real-rootedness iff all finite roots of T((t-1)^{n-1}(t+n-1)) are
-      real and lie on one closed half-line
+      (gamma_0 = 0) preserves real-rootedness iff T((t-1)^{n-1}(t+n-1)) is either zero or a nonzero
+      real-rooted polynomial whose roots lie on one closed half-line through zero
     lean: BLS082Registry.thm_1_1_main
     module: RegistryChallenge
     status: proved

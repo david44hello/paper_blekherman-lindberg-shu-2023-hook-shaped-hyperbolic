@@ -135,13 +135,15 @@ noncomputable def mixedDerivOne {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : MvPol
 noncomputable def rootPoly {d : ℕ} (x : Fin d → ℝ) : Polynomial ℝ :=
   ∏ j : Fin d, (Polynomial.X - Polynomial.C (x j))
 
-/-- Full-degree root condition: `d` real roots with at least `d - 1` on one closed half-line. -/
+/-- Full-degree root condition: `d` real roots, counted with multiplicity, with at least `d - 1`
+all nonnegative or all nonpositive (lying in one closed half-line through zero). -/
 def HasOneSideAtLeastSubOne (d : ℕ) (g : Polynomial ℝ) : Prop :=
   g.natDegree = d ∧ IsRealRooted g ∧
     (d - 1 ≤ (g.roots.filter (fun r => 0 ≤ r)).card ∨
      d - 1 ≤ (g.roots.filter (fun r => r ≤ 0)).card)
 
-/-- Degree-losing root condition: all finite roots real and on one closed half-line. -/
+/-- Degree-losing root condition: `g` is either zero or a nonzero real-rooted polynomial whose
+roots lie on one closed half-line through zero (all nonnegative or all nonpositive). -/
 def HasAllFiniteRootsOneSide (g : Polynomial ℝ) : Prop :=
   IsRealRooted g ∧ ((∀ r ∈ g.roots, 0 ≤ r) ∨ (∀ r ∈ g.roots, r ≤ 0))
 
