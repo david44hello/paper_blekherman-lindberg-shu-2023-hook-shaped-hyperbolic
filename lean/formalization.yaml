@@ -1,0 +1,272 @@
+version: v0.4
+project:
+  name: >-
+    Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbolic
+    Polynomials
+  description: >-
+    An unconditional Lean 4.35.0 formalization of "The Blekherman-Lindberg-Shu (2023) conjecture
+    on hook-shaped symmetric hyperbolic polynomials is true" (Dave Goel, v4, 20 pp.), with zero
+    custom Lean axioms, zero external literature hypotheses, zero structural envelopes, zero
+    native_decide, and zero proof holes in lean/BLS082/ or lean/RegistrySolution.lean. The
+    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, pure term-mode, five
+    deliberate statement-side sorry placeholders) compares five headline research statements
+    proved in lean/BLS082/ and lean/RegistrySolution.lean from Lean's three standard axioms
+    (propext, Classical.choice, Quot.sound) alone:
+    (1) thm_1_1_main (Theorem 1.1): for every n >= d >= 1, a full-degree (gamma_0 != 0) diagonal
+    linear map T on the zero-sum hyperplane R[t]_{n,0} -> R[t]_{d,0} preserves real-rootedness
+    if and only if T((t - 1)^{n-1}(t + n - 1)) has d real roots with at least d - 1 on one
+    closed half-line (equivalently, a hook-shaped symmetric polynomial p in Gamma_{n,d} with
+    p(1) != 0 is hyperbolic with respect to 1 iff the single univariate slice
+    t |-> p(e_1 + (t - 1/n) 1) has d real roots, counted with multiplicity, with at least
+    d - 1 all nonnegative or all nonpositive (lying in one closed half-line through zero)),
+    while a degree-losing map (gamma_0 = 0) preserves real-rootedness iff
+    T((t - 1)^{n-1}(t + n - 1)) is either zero or a nonzero real-rooted polynomial whose roots lie
+    on one closed half-line through zero;
+    (2) thm_1_3_smoothness_bezout (Theorem 1.3): for every d >= 2 and interior symbol
+    g in int(H_{+,0,d}), the real projective hypersurface {p_g(y) = 0} subset RP^{d-1} is smooth
+    away from {e_1(y) = 0}, every nonzero root of P = T_g(h_x) is simple for all x in H_0 \ {0},
+    the root multiplicity at 0 matches h_x, Q = D(P) strictly interlaces P' when x has distinct
+    coordinates, and the (d-1) x (d-1) Bezoutian B(P', -Q) = d H(P) - P'(s)P'(t) is positive
+    semidefinite and yields Delta_{1,1} p_g(x - t 1) = (1/d) B(P', -Q)(t,t) + (1/d) P'(t)^2 >= 0;
+    (3) thm_1_4_nonext (Theorem 1.4): for every d >= 5, g_d(t) = t^{d-5}(t+6)(t-1)^2(t-2)^2 gives
+    a 0-sum hyperbolicity preserver T_{g_d} admitting no linear hyperbolicity-preserving extension
+    (diagonal or non-diagonal) on R[t]_d;
+    (4) thm_1_5_conj22_disproof (Theorem 1.5): for every d >= 3 and n >= 2,
+    p_{n,d}(x) = 2 e_tilde_1^d - e_tilde_1^{d-2} e_tilde_2 has p_{n,d}(1) = 1 and is not
+    hyperbolic with respect to 1, yet Delta_{1,1} p_{n,d} is an explicit rational sum of squares;
+    and
+    (5) prop_3_2_subspace_dim (Proposition 3.2 eq. (4)): exact membership characterization and
+    (d - r)-dimensionality of the apolarity polynomial subspace V_K^perp_hat (widehat{V_K^perp})
+    for all d >= 3 and r >= 2 distinct real roots with multiplicities summing to d.
+    All supporting results — Theorem 1.2 (2-Block Krawtchouk-Descartes-Euler-Rolle Theorem),
+    Lemmas 2.1 through 2.4, Lemma 3.1, and Propositions 3.2 and 3.3 (13 checked declarations
+    covering all 12 numbered theorems, lemmas, and propositions) — are proved unconditionally in
+    the companion library lean/BLS082/ (zero external bridges). Open Conjecture 8.1 is not
+    formalized.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AG
+  - math.OC
+  - math.CO
+  msc2020:
+  - 14P10
+  - 26C10
+  - 05E05
+sources:
+- title: "The Blekherman-Lindberg-Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25550742
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25550742
+  relationship: formalizes
+  note: >-
+    Preprint, version 4 (concept Zenodo DOI 10.5281/zenodo.24945581; permanent record
+    https://mathpreprints.org/IJXRD.QZNKR; Hexagon 2612.00707; source repository
+    https://github.com/david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic).
+    Version 4 describes the earlier 12-declaration release (tag v2.03); this release adds
+    prop_3_2_subspace_dim (exact membership and (d - r)-dimensionality of V_K^perp_hat in
+    Proposition 3.2 eq. (4)).
+- title: "Symmetric hyperbolic polynomials"
+  authors:
+  - Grigoriy Blekherman
+  - Julia Lindberg
+  - Kevin Shu
+  id: 10.1016/j.jpaa.2025.107869
+  type: paper
+  location: https://doi.org/10.1016/j.jpaa.2025.107869
+  relationship: background
+- title: "Symmetrically hyperbolic polynomials (New Directions in Real Algebraic Geometry, Oberwolfach Report 15/2023)"
+  authors:
+  - Kevin Shu
+  - Grigoriy Blekherman
+  - Julia Lindberg
+  id: 10.4171/OWR/2023/15
+  type: paper
+  location: https://doi.org/10.4171/OWR/2023/15
+  relationship: background
+- title: "Hyperbolic polynomials and convex analysis"
+  authors:
+  - Heinz H. Bauschke
+  - Osman Guler
+  - Adrian S. Lewis
+  - Hristo S. Sendov
+  id: 10.4153/CJM-2001-020-6
+  type: paper
+  location: https://doi.org/10.4153/CJM-2001-020-6
+  relationship: background
+- title: "The Lee-Yang and Polya-Schur programs. I. Linear operators preserving stability"
+  authors:
+  - Julius Borcea
+  - Petter Branden
+  id: 10.1007/s00222-009-0189-3
+  type: paper
+  location: https://doi.org/10.1007/s00222-009-0189-3
+  relationship: background
+- title: "Polya-Schur master theorems for circular domains and their boundaries"
+  authors:
+  - Julius Borcea
+  - Petter Branden
+  id: 10.4007/annals.2009.170.465
+  type: paper
+  location: https://doi.org/10.4007/annals.2009.170.465
+  relationship: background
+- title: "An inequality for hyperbolic polynomials"
+  authors:
+  - Lars Garding
+  id: 10.1512/iumj.1959.8.58061
+  type: paper
+  location: https://doi.org/10.1512/iumj.1959.8.58061
+  relationship: background
+- title: "Linear matrix inequality representation of sets"
+  authors:
+  - J. William Helton
+  - Victor Vinnikov
+  id: 10.1002/cpa.20155
+  type: paper
+  location: https://doi.org/10.1002/cpa.20155
+  relationship: background
+- title: "Hyperbolic polynomials, interlacers, and sums of squares"
+  authors:
+  - Mario Kummer
+  - Daniel Plaumann
+  - Cynthia Vinzant
+  id: 10.1007/s10107-013-0736-y
+  type: paper
+  location: https://doi.org/10.1007/s10107-013-0736-y
+  relationship: background
+- title: "Uber zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen"
+  authors:
+  - Georg Polya
+  - Issai Schur
+  id: 10.1515/crll.1914.144.89
+  type: paper
+  location: https://doi.org/10.1515/crll.1914.144.89
+  relationship: background
+- title: "Certifying polynomial nonnegativity via hyperbolic optimization"
+  authors:
+  - James Saunderson
+  id: 10.1137/19M1253551
+  type: paper
+  location: https://doi.org/10.1137/19M1253551
+  relationship: background
+- title: "Bemerkungen zu einem Satz von J. H. Grace uber die Wurzeln algebraischer Gleichungen"
+  authors:
+  - Gabor Szego
+  id: 10.1007/BF01485280
+  type: paper
+  location: https://doi.org/10.1007/BF01485280
+  relationship: background
+- title: "Multivariate stable polynomials: theory and applications"
+  authors:
+  - David G. Wagner
+  id: 10.1090/S0273-0979-2010-01321-5
+  type: paper
+  location: https://doi.org/10.1090/S0273-0979-2010-01321-5
+  relationship: background
+status:
+  completeness: complete
+  scope: >-
+    Unconditional Lean 4.35.0 formalization of all 12 numbered theorems, lemmas, and propositions
+    in version 4 of the paper
+    (13 checked declarations proved in lean/BLS082/: Theorems 1.1-1.5, Lemmas 2.1-2.4, Lemma 3.1,
+    Proposition 3.2 apolarity and subspace dimension prop_3_2_subspace_dim, and Proposition 3.3),
+    including from-scratch Mathlib proofs of Descartes' Rule of Signs, Szego's Composition
+    Theorem, Hurwitz real-rootedness limits, Hermite-Biehler Bezoutian positive semidefiniteness,
+    and Polya-Schur diagonal necessity. The 5 headline statements (Theorems 1.1, 1.3, 1.4, 1.5,
+    and Proposition 3.2 subspace dimension) are stated in lean/RegistryChallenge.lean and
+    re-exported with proofs in lean/RegistrySolution.lean for Palomar Comparator. Zero custom
+    axioms, zero external literature bridges, zero native_decide, and zero proof holes in
+    lean/BLS082/ or lean/RegistrySolution.lean. Conjecture 8.1 (one-root-peeling interlacing) is
+    an open conjecture and is left unmapped.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    All five headline statements in lean/RegistryChallenge.lean (including prop_3_2_subspace_dim)
+    are re-exported and proved in lean/RegistrySolution.lean, and all 13 checked declarations in
+    lean/BLS082/Paper/Statements.lean are stated and proved unconditionally from Lean's three
+    standard axioms with zero external literature bridges; open Conjecture 8.1 is not formalized.
+    Minor definitional notes: univariate real-rootedness is defined via Mathlib's
+    Polynomial.Splits over R (matching H_{m,0} including zero and lower-degree real-rooted
+    polynomials); the hook-shaped polynomial p_g is defined explicitly via binomial inversion from
+    T_g; the (d-1) x (d-1) Bezoutian matrix is defined via its closed-form symmetric entry sum and
+    certified via Matrix.PosSemidef; Theorem 1.5 proves existence of a weighted rational sum of
+    squares (finite nonnegative Q-linear combination of squares in Q[x_1, ..., x_n] mapped into
+    R[x_1, ..., x_n]) rather than exporting a separate certificate formula; and
+    prop_3_2_subspace_dim formalizes the explicit polynomial subspace of Proposition 3.2 eq. (4)
+    directly in R[c] rather than constructing the abstract dual annihilator separately.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements were compared with version 4 of the paper, and the proofs were checked with Lean's kernel and lake comparator."
+alignment:
+  namespace: BLS082Registry
+  statements:
+  - source: >-
+      Theorem 1.1 (resolution of Blekherman-Lindberg-Shu Conjecture 2.1 and degree-loss
+      classification): for all n >= d >= 1, a full-degree (gamma_0 != 0) diagonal linear map
+      T : R[t]_{n,0} -> R[t]_{d,0} preserves real-rootedness iff T((t-1)^{n-1}(t+n-1)) has d real
+      roots with at least d - 1 on one closed half-line (equivalently, a hook-shaped symmetric
+      polynomial p in Gamma_{n,d} with p(1) != 0 is hyperbolic wrt 1 iff t |-> p(e_1 + (t-1/n)1)
+      has d real roots, counted with multiplicity, with at least d - 1 all nonnegative or all
+      nonpositive (lying in one closed half-line through zero)), and a degree-losing diagonal map
+      (gamma_0 = 0) preserves real-rootedness iff T((t-1)^{n-1}(t+n-1)) is either zero or a nonzero
+      real-rooted polynomial whose roots lie on one closed half-line through zero
+    lean: BLS082Registry.thm_1_1_main
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional main theorem; proof in BLS082.Proofs.MainAndSmoothness.
+  - source: >-
+      Theorem 1.3 (root simplicity, real projective smoothness, and exact Bezoutian): for all
+      d >= 2 and g in int(H_{+,0,d}), the real projective hypersurface {p_g(y) = 0} subset RP^{d-1}
+      is smooth away from {e_1(y) = 0}, and for every x in H_0 \ {0}, every nonzero root of
+      P = T_g(h_x) is simple, the 0-multiplicity matches h_x, Q = D(P) strictly interlaces P'
+      when x has pairwise distinct coordinates, and the (d-1) x (d-1) Bezoutian matrix
+      B(P', -Q) = d H(P) - P'(s)P'(t) is positive semidefinite and yields
+      Delta_{1,1} p_g(x - t 1) = (1/d) B(P', -Q)(t,t) + (1/d) P'(t)^2 >= 0
+    lean: BLS082Registry.thm_1_3_smoothness_bezout
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional theorem; proof in BLS082.Proofs.MainAndSmoothness.
+  - source: >-
+      Theorem 1.4 (non-diagonal non-extendability for all d >= 5): for every d >= 5,
+      g_d(t) = t^{d-5}(t+6)(t-1)^2(t-2)^2 lies in H_{+,0,d} and T_{g_d} is a 0-sum hyperbolicity
+      preserver admitting no linear hyperbolicity preserver T' : R[t]_d -> R[t]_d (diagonal or
+      non-diagonal) whose restriction to R[t]_{d,0} equals T_{g_d}
+    lean: BLS082Registry.thm_1_4_nonext
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional theorem; proof in BLS082.Proofs.MainAndSmoothness.
+  - source: >-
+      Theorem 1.5 (disproof of the backward implication of Conjecture 2.2): for every d >= 3 and
+      n >= 2, p_{n,d}(x) = 2 e_tilde_1^d - e_tilde_1^{d-2} e_tilde_2 in Gamma_{n,d} satisfies
+      p_{n,d}(1) = 1 and is not hyperbolic wrt 1, yet Delta_{1,1} p_{n,d}(x) is an explicit
+      rational sum of squares
+    lean: BLS082Registry.thm_1_5_conj22_disproof
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional theorem; proof in BLS082.Proofs.TwoBlockAndCounterexamples.
+  - source: >-
+      Proposition 3.2 eq. (4) (subspace dimension): for d >= 3, r >= 2 strictly ordered real roots
+      u_1 < ... < u_r with multiplicities mu_alpha >= 1 summing to d, the apolarity polynomial
+      subspace V_K^perp_hat (widehat{V_K^perp}) consists precisely of sums sum_{alpha: mu_alpha >= 2} P_alpha(c)(c - u_alpha)^{d - mu_alpha}
+      with deg P_alpha <= mu_alpha - 2 and has R-dimension d - r
+    lean: BLS082Registry.prop_3_2_subspace_dim
+    module: RegistryChallenge
+    status: proved
+    note: Pure-Mathlib unconditional theorem; proof in BLS082.Proofs.Prop32SubspaceDim.
