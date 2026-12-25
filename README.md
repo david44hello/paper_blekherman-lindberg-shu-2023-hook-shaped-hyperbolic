@@ -14,18 +14,25 @@ We prove the Blekherman–Lindberg–Shu (2023) conjecture on hook-shaped symmet
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic/tree/v2.03/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-11-000019` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000019&version=1 registers 4 selected statements, covering Theorems 1.1, 1.3, 1.4, and 1.5, on tag https://github.com/david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic/tree/v2.03/lean ). All 12 checked statements (Theorems 1.1–1.5, Lemmas 2.1–2.4 and 3.1, Proposition 3.2, and Proposition 3.3) are proved unconditionally using only Lean's three standard axioms. The (d - r) dimension assertion for the polynomial subspace in Proposition 3.2 and Conjecture 8.1 are not formalized in Lean.
+Lean 4 source: https://github.com/david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic/tree/main/lean (5 headline statements compared in `RegistryChallenge.lean` with `lake comparator` using `nanoda` 0.4.32; 13 library declarations checked). All 13 checked declarations in `BLS082/Paper/Statements.lean` — including the 5 compared headline statements (`thm_1_1_main`, `thm_1_3_smoothness_bezout`, `thm_1_4_nonext`, `thm_1_5_conj22_disproof`, `prop_3_2_subspace_dim`) — are proved unconditionally from Lean's three standard axioms, with no custom axioms, no outside results assumed, and no own steps assumed, covering Theorems 1.1–1.5, Lemmas 2.1–2.4 and 3.1, Proposition 3.2 (including exact membership and `(d - r)`-dimensionality of the apolarity polynomial subspace), and Proposition 3.3. Version 4 of the paper (and earlier tag `v2.03`) describes the earlier 12-declaration / 4-compared-statement release where the `(d - r)`-dimensionality in Proposition 3.2 was not formalized; this release adds `prop_3_2_subspace_dim`. Open Conjecture 8.1 is not formalized in Lean.
+
+Theorem numbers as in version 4 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000019&version=2
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic/
 
 ## Files
 
 - `bls_082_v4.pdf` — Compiled preprint (`v4`, 20 pages, 4 figures).
 - `bls_082_v4.tex` — Self-contained LaTeX source (`v4`).
+- `lean/` — Lean 4 formalization.
 - `SHA256SUMS` — SHA-256 checksums for the `v4` release files.
 
 ## Rights
 
 Paper (`bls_082_v4.pdf`, `bls_082_v4.tex`): Copyright © Dave Goel 2026–now. All rights reserved.  
-Lean 4 formalization (`tree/v2.03/lean`): Apache License 2.0.
+Lean 4 files and repository documentation (`lean/`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
